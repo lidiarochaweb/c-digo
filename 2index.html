@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Código — Software para o seu negócio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#070A11;
+    --panel:#0E1424;
+    --panel-2:#121A2E;
+    --blue:#3B62FF;
+    --blue-light:#8FACFF;
+    --ink:#F2F4F9;
+    --muted:#8994AC;
+    --line:#1D2740;
+    --green:#57D9A3;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--black);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1120px; margin:0 auto; padding:0 28px;}
+  a{color:inherit;}
+
+  /* ---------- nav ---------- */
+  nav{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:26px 0; border-bottom:1px solid var(--line);
+  }
+  .logo{
+    font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:19px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .logo .bracket{color:var(--blue-light); font-family:'IBM Plex Mono', monospace;}
+  .navlinks{display:flex; gap:34px; font-size:14px; color:var(--muted);}
+  .navlinks a{text-decoration:none; transition:.2s;}
+  .navlinks a:hover{color:var(--ink);}
+  .nav-cta{
+    font-family:'IBM Plex Mono', monospace; font-size:13px; background:var(--blue);
+    color:#fff; padding:10px 18px; border-radius:5px; text-decoration:none;
+    white-space:nowrap;
+  }
+  @media(max-width:680px){.navlinks{display:none;}}
+
+  /* ---------- hero ---------- */
+  .hero{
+    display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center;
+    padding:80px 0 90px;
+  }
+  @media(max-width:860px){.hero{grid-template-columns:1fr; padding:56px 0 60px; gap:44px;}}
+
+  .comment{
+    font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--green);
+    margin-bottom:20px; display:block;
+  }
+  .hero h1{
+    font-family:'Space Grotesk', sans-serif; font-weight:600;
+    font-size:clamp(38px, 5.5vw, 58px); line-height:1.08; letter-spacing:-.01em;
+  }
+  .hero h1 .tag{color:var(--blue-light);}
+  .hero p.lead{
+    margin-top:22px; font-size:16px; line-height:1.6; color:var(--muted); max-width:46ch;
+  }
+  .hero-cta{display:flex; gap:14px; margin-top:34px; flex-wrap:wrap;}
+  .btn{
+    font-family:'IBM Plex Mono', monospace; font-size:13.5px; letter-spacing:.02em;
+    padding:14px 26px; border-radius:5px; text-decoration:none; display:inline-block;
+    transition:.2s;
+  }
+  .btn.primary{background:var(--blue); color:#fff;}
+  .btn.primary:hover{background:#5578FF;}
+  .btn.ghost{border:1px solid var(--line); color:var(--ink);}
+  .btn.ghost:hover{border-color:var(--blue-light); color:var(--blue-light);}
+
+  /* mock app window */
+  .mock{
+    background:var(--panel); border:1px solid var(--line); border-radius:10px;
+    overflow:hidden; box-shadow:0 30px 80px -30px rgba(59,98,255,.35);
+  }
+  .mock-bar{
+    display:flex; align-items:center; gap:7px; padding:13px 16px;
+    border-bottom:1px solid var(--line); background:var(--panel-2);
+  }
+  .mock-bar .d{width:9px; height:9px; border-radius:50%; background:#2A3352;}
+  .mock-body{padding:26px;}
+  .mock-body .k{font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--muted); letter-spacing:.08em; text-transform:uppercase;}
+  .mock-stat{font-family:'Space Grotesk', sans-serif; font-size:34px; font-weight:600; margin:6px 0 20px; color:var(--ink);}
+  .mock-row{display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-top:1px solid var(--line); font-size:13.5px;}
+  .mock-row .name{color:var(--ink);}
+  .mock-row .up{color:var(--green); font-family:'IBM Plex Mono', monospace; font-size:12.5px;}
+  .mock-bars{display:flex; align-items:flex-end; gap:6px; height:60px; margin-top:8px;}
+  .mock-bars i{flex:1; background:linear-gradient(180deg, var(--blue), var(--blue-light)); border-radius:3px 3px 0 0; opacity:.85;}
+
+  /* ---------- sections ---------- */
+  section{padding:70px 0; border-bottom:1px solid var(--line);}
+  .section-head{margin-bottom:44px; max-width:56ch;}
+  .kicker{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--blue-light);
+    letter-spacing:.14em; text-transform:uppercase; margin-bottom:12px; display:block;
+  }
+  .section-head h2{
+    font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:clamp(26px,4vw,36px);
+  }
+
+  /* features */
+  .features{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:10px; overflow:hidden;}
+  @media(max-width:760px){.features{grid-template-columns:1fr;}}
+  .feature{background:var(--panel); padding:32px 28px;}
+  .feature .ico{
+    width:38px; height:38px; border-radius:8px; background:rgba(59,98,255,.12);
+    display:flex; align-items:center; justify-content:center; margin-bottom:20px;
+    font-family:'IBM Plex Mono', monospace; color:var(--blue-light); font-size:15px;
+  }
+  .feature h3{font-family:'Space Grotesk', sans-serif; font-size:18px; font-weight:600; margin-bottom:10px;}
+  .feature p{font-size:14px; color:var(--muted); line-height:1.6;}
+
+  /* editor / about — signature element */
+  .editor{
+    background:var(--panel); border:1px solid var(--line); border-radius:10px; overflow:hidden;
+  }
+  .editor-bar{
+    display:flex; align-items:center; gap:8px; padding:13px 18px;
+    background:var(--panel-2); border-bottom:1px solid var(--line);
+  }
+  .editor-bar .d{width:11px; height:11px; border-radius:50%;}
+  .editor-bar .d.r{background:#FF5F57;} .editor-bar .d.y{background:#FEBC2E;} .editor-bar .d.g{background:#28C840;}
+  .editor-bar .file{
+    margin-left:12px; font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--muted);
+  }
+  .editor-body{padding:34px 40px; font-family:'IBM Plex Mono', monospace; font-size:14.5px; line-height:1.85;}
+  .editor-body .ln{color:#3A466B; display:inline-block; width:26px; user-select:none;}
+  .editor-body .cm{color:var(--green);}
+  .editor-cta{padding:0 40px 32px;}
+
+  /* CTA */
+  .cta{
+    background:linear-gradient(135deg, var(--panel-2), var(--panel));
+    border:1px solid var(--line); border-radius:12px; padding:64px 40px; text-align:center;
+  }
+  .cta h2{font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:clamp(28px,4.5vw,42px); margin-bottom:14px;}
+  .cta p{color:var(--muted); max-width:44ch; margin:0 auto 32px; font-size:15px;}
+  .cta-row{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
+
+  footer{padding:32px 0; display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--muted); flex-wrap:wrap; gap:12px;}
+  footer .logo{font-size:15px;}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav>
+    <div class="logo"><span class="bracket">&lt;</span>Código<span class="bracket">/&gt;</span></div>
+    <div class="navlinks">
+      <a href="#produto">Produto</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#sobre">Sobre</a>
+    </div>
+    <a class="nav-cta" href="#contato">Falar com o time</a>
+  </nav>
+
+  <div class="hero" id="produto">
+    <div>
+      <span class="comment">// construído para escalar com você</span>
+      <h1>Software que roda liso <span class="tag">todos os dias</span>, sem depender de planilha.</h1>
+      <p class="lead">Código centraliza a operação do seu negócio em um só lugar — simples de configurar, fácil de usar pela equipe inteira.</p>
+      <div class="hero-cta">
+        <a class="btn primary" href="#contato">Começar agora</a>
+        <a class="btn ghost" href="#recursos">Ver recursos</a>
+      </div>
+    </div>
+
+    <div class="mock">
+      <div class="mock-bar"><i class="d"></i><i class="d"></i><i class="d"></i></div>
+      <div class="mock-body">
+        <span class="k">Visão geral</span>
+        <div class="mock-stat">R$ 42.180</div>
+        <div class="mock-bars">
+          <i style="height:35%"></i><i style="height:55%"></i><i style="height:40%"></i>
+          <i style="height:70%"></i><i style="height:50%"></i><i style="height:85%"></i><i style="height:65%"></i>
+        </div>
+        <div class="mock-row"><span class="name">Pedidos hoje</span><span class="up">+18%</span></div>
+        <div class="mock-row"><span class="name">Novos clientes</span><span class="up">+6%</span></div>
+        <div class="mock-row"><span class="name">Tempo de resposta</span><span class="up">−32%</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section id="recursos">
+    <div class="section-head">
+      <span class="kicker">Recursos</span>
+      <h2>Tudo que a operação precisa, em um só sistema.</h2>
+    </div>
+    <div class="features">
+      <div class="feature">
+        <div class="ico">⇄</div>
+        <h3>Integrações</h3>
+        <p>Conecte com as ferramentas que sua equipe já usa — sem retrabalho manual.</p>
+      </div>
+      <div class="feature">
+        <div class="ico">⚙</div>
+        <h3>Automação</h3>
+        <p>Deixe as tarefas repetitivas com o sistema e ganhe tempo para o que importa.</p>
+      </div>
+      <div class="feature">
+        <div class="ico">▲</div>
+        <h3>Performance</h3>
+        <p>Rápido em qualquer dispositivo, mesmo com muitos dados e muitos usuários.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+  <section id="sobre">
+    <div class="section-head">
+      <span class="kicker">Sobre</span>
+      <h2>A ideia por trás do Código.</h2>
+    </div>
+    <div class="editor">
+      <div class="editor-bar">
+        <i class="d r"></i><i class="d y"></i><i class="d g"></i>
+        <span class="file">sobre.md</span>
+      </div>
+      <div class="editor-body">
+        <div><span class="ln">01</span><span class="cm">/**</span></div>
+        <div><span class="ln">02</span><span class="cm"> * Código nasceu para simplificar a rotina</span></div>
+        <div><span class="ln">03</span><span class="cm"> * de quem gerencia um negócio.</span></div>
+        <div><span class="ln">04</span><span class="cm"> *</span></div>
+        <div><span class="ln">05</span><span class="cm"> * Menos operação manual, mais tempo</span></div>
+        <div><span class="ln">06</span><span class="cm"> * para o que realmente importa.</span></div>
+        <div><span class="ln">07</span><span class="cm"> */</span></div>
+      </div>
+      <div class="editor-cta">
+        <a class="btn ghost" href="#contato">Conhecer mais</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+  <section style="border-bottom:none;" id="contato">
+    <div class="cta">
+      <h2>Pronto para simplificar sua operação?</h2>
+      <p>Fale com o time e veja o Código funcionando com os dados do seu negócio.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="https://wa.me/5500000000000" target="_blank" rel="noopener">Falar no WhatsApp</a>
+        <a class="btn ghost" href="mailto:contato@codigo.com">contato@codigo.com</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+  <footer>
+    <div class="logo"><span class="bracket">&lt;</span>Código<span class="bracket">/&gt;</span></div>
+    <span>© 2026 Código. Todos os direitos reservados.</span>
+  </footer>
+</div>
+
+</body>
+</html>
